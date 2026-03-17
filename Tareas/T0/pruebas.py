@@ -7,7 +7,8 @@ def cambio_color(tablero_actual, x, y):
         if eje_1 in [0, len(tablero_actual)]:
             for eje_2 in [y-1, y, y+1]:
                 if eje_2 in [0, len(tablero_actual[0])]:
-                    tablero_actualizado[x][y] = tablero_actual[x][y]*(-1)
+                    tablero_actualizado[eje_1][eje_2] = (
+                        tablero_actual[eje_1][eje_2])*(-1)
                 else:
                     continue
         else:
