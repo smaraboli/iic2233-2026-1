@@ -13,9 +13,9 @@ class Tablero:
         # Nótese que en el caso de ingresar una coordenada que no se encuentre en el tablero,
         # igual podría llegar a afectar este (ej. tablero 2x2 e ingresar x = 2, y = 2 afecta el espacio (1,1))
         for eje_1 in [x-1, x, x+1]:
-            if eje_1 in [0, len(tablero_actual)-1]:
+            if eje_1 in range(len(tablero_actual)):
                 for eje_2 in [y-1, y, y+1]:
-                    if eje_2 in [0, len(tablero_actual[0]-1)]:
+                    if eje_2 in range(len(tablero_actual[0])):
                         tablero_actual[eje_1][eje_2] = tablero_actual[eje_1][eje_2] * \
                             (-1)
                     else:
@@ -24,7 +24,7 @@ class Tablero:
                 continue
         return tablero_actual
 
-    def aplicar_cambios(self, cambios: list[list[int]]) -> list[list[int]]:
+    def aplicar_cambios(self, cambios: list[tuple[int]]) -> list[list[int]]:
         tablero_cambiado = copy.deepcopy(self.inicio)
         for (eje_1, eje_2) in cambios:
             self.cambiar_color(tablero_cambiado, eje_1, eje_2)
@@ -37,9 +37,65 @@ class Tablero:
                            cambios_adicionales: int) -> list[tuple[int]]:
         # Encontré esta explicación de backtracking: https://www.geeksforgeeks.org/dsa/introduction-to-backtracking-2/
         # No es tal vez lo que habría intentado yo (habría intentado ir desde la meta hacia el estado inicial),
-        # pero suena simple, como prueba y error:
+        # pero suena simple, como prueba y error.
 
-        pass
+        if self.validar_solucion(cambios):  # Ver si los cambios ya solucionan
+            return cambios
+
+        cambios_totales = copy.deepcopy(cambios)
+        depth = 0
+        counter = 0
+        for n in range(len(self.inicio)):
+            for m in range(len(self.inicio)):
+                for i in cambios_totales:
+                    cambios_totales.append(tuple(n, m))
+                    depth += 1
+                    if self.validar_solucion(cambios_totales):
+                        return cambios_totales
+                    else:
+                        if depth == cambios_adicionales:
+                            cambios_totales.pop()
+                            depth -= 1
+
+        cambios_posibles = []
+        for n in range(len(self.inicio)):
+            for m in range(len(self.inicio)):
+                cambios_posibles.append(tuple(n, m))
+
+        while counter < len(cambios_posibles):
+            for c in cambios_posibles:
+                cambios_totales.append(c)
+                depth += 1
+                if self.validar_solucion(cambios_totales):
+                    return cambios_totales
+                if depth == cambios_adicionales:
+                    depth -= 1
+                    cambios_totales.pop()
+
+            # while self.aplicar_cambios(cambios_totales) != self.meta:
+
+            pass
+
+        return []  # No se encuentra solución
 
     def optimizar_solucion(self, cambios: list[tuple[int]]) -> list[tuple[int]]:
-        pass
+        # Del ejemplo entendí que los pares se anulan e impares dejan solo un cambio,
+        # pero me quedé con la duda de si esto aplica solo a los cambios separados por un cambio o
+        # directamente juntos. Este método contempla que los cambios pueden estar en extremos opuestos de la lista
+        # y aún así cancelarse. Si hay algún error, puede deberse a esto.
+        cambios_optimizados = copy.deepcopy(cambios)
+        for cambio in cambios_optimizados:
+            cuenta = cambios.count(cambio)
+            if cuenta > 1:
+                if cuenta//2 == 1:  # El número de este cambio es par
+                    # No se deja ninguno en la lista de cambios optimizados
+                    for i in range(cuenta):
+                        # https://docs.python.org/3/tutorial/datastructures.html
+                        cambios_optimizados.remove(cambio)
+
+                elif cuenta//2 == 0:  # El número de este cambio es impar
+                    # Se deja el último en la lista de cambios optimizados
+                    for i in range(cuenta-1):
+                        cambios_optimizados.remove(cambio)
+
+        return cambios_optimizados

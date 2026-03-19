@@ -1,6 +1,8 @@
 class DCColores:
     def __init__(self) -> None:
-        pass
+        self.tableros = list()
+        self.tablero_actual = self.tableros[-1]
+        self.cambios_actuales = []
 
     def cargar_tablero(self, archivo_tablero: str) -> None:
         pass
