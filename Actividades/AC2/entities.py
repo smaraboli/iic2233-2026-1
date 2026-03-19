@@ -132,3 +132,6 @@ class AwardStatistics:
         Por completar: retorna un set con los nombres de las personas
         que han ganado un EGOT (Emmy, Grammy, Oscar, Tony)
         """
+        nombres_egot = self.oscars.keys() & self.emmys.keys(
+        ) & self.grammys.keys() & self.tonys.keys()
+        return nombres_egot
