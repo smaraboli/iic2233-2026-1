@@ -1,6 +1,5 @@
 # Tarea 0: DCColores 🟧⬛🟦
 
-`Desarrolla el archivo aquí utilizando lo estipulado en el archivo "README_inicial.md`
 
 ## Consideraciones Generales
 El código del módulo tablero permite inicializar tableros y usar los métodos cambiar_color, aplicar_cambios y validar_solucion con éxito (tests públicos 0, 1, 2 y 3). 
@@ -13,22 +12,22 @@ Este error se extiende en el test de integración y del menú. Si bien creo que 
 ### Cosas implementadas y no implementadas
 
 ### DCCortaramas (según la distribución de puntajes) (48,8%)
-### 🟠 Tablero
+#### 🟠 Tablero
 Se desarrollaron de manera exitosa cambiar_color, aplicar_cambios y validar_solución, pero de manera errónea encontrar_solución y optimizar_solucion.
-### ❌ DCColores
+#### ❌ DCColores
 Se llama a cargar_tableros en la inicialización, pero como este método tiene un problema con el índice k en la línea 73 (no confundir con línea similar en la línea 40 del mismo método), no se puede inicializar la clase, arrojando errores en los tests correspondientes a este método y al de guardar_cambios.
 
-### ❌ Test de Integración
+#### ❌ Test de Integración
 Al no lograr inicializarse una instancia de dccolores, este test también fracasa.
 
-#### Menú: 30 pts (34,9%)
+### Menú: 30 pts (34,9%)
 ##### ❌ Interacción
 No se logra interactuar con el menú mediante la terminal y main.py por el mismo error mencionado anteriormente al inicializar dccolores.
 ##### 🟠 Menú de Juego & Menú de Acciones
 Si bien no se logra interactuar con él, creo que el desarrollo del menú de juegos es funcional, al igual que el del menú de acciones. Estos interactúan entre sí para ir y volver con el llamado de sus respectivas funciones. No obstante, no puedo asegurar su funcionamiento, pues no lo he probado debido a la falta de interacción por el error ya mencionado.
 
 
-#### Aspectos Generales: 14 pts (16,3%)
+### Aspectos Generales: 14 pts (16,3%)
 ##### ✅ Modularización
 Los modulos se encuentran bien definidos acorde al enunciado y el .gitignore funciona como fue pedido.
 ##### ✅ PEP8
@@ -53,6 +52,7 @@ https://docs.python.org/3/library/sys.html
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+| 19/03 | AHORA SI ÚLTIMO COMMIT README actualizado|
 | 19/03 | ÚLTIMO COMMIT Dejar como comentarios algunas cosas en tablero, cambiar depth y counter a español, y el README final actualizado|
 | 19/03 | Error arreglado con tuple() en tablero|
 | 19/03 | menu terminado |
