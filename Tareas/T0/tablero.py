@@ -49,7 +49,7 @@ class Tablero:
         for n in range(len(self.inicio)):
             for m in range(len(self.inicio)):
                 for i in cambios_totales:
-                    cambios_totales.append(tuple(n, m))
+                    cambios_totales.append(tuple([n, m]))
                     depth += 1
                     if self.validar_solucion(cambios_totales):
                         return cambios_totales
@@ -61,7 +61,7 @@ class Tablero:
         cambios_posibles = []
         for n in range(len(self.inicio)):
             for m in range(len(self.inicio)):
-                cambios_posibles.append(tuple(n, m))
+                cambios_posibles.append(tuple([n, m]))
 
         while counter < len(cambios_posibles):
             for c in cambios_posibles:
