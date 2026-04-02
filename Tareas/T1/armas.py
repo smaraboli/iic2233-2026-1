@@ -1,0 +1,3 @@
+class Arma:
+    pass
+
