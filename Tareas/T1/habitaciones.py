@@ -25,5 +25,3 @@ def abrir_habitaciones():
         lista[n] = Habitacion(nombre, tipo, pasaje)
         n += 1
     return lista
-
-print(abrir_habitaciones())

@@ -19,10 +19,10 @@ class Arma(ObjetoAbstracto):
 
 def abrir_csv(nombre_archivo):
     path = os.path.join("data", nombre_archivo)
-    archivo = open(path, "r")
-    lista_archivo = archivo.readlines()
-    lista_archivo.pop(0) # elimina la linea de nombre, tipo,
-    return lista_archivo
+    with open(path, "r") as archivo:
+        lista_archivo = archivo.readlines()
+        lista_archivo.pop(0) # elimina la linea de nombre, tipo,
+        return lista_archivo
 
 # path = os.path.join("data","armas.csv")
 # armas_archivo = open(path, "r")
