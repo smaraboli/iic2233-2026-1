@@ -7,15 +7,32 @@ import copy
 
 from inicio import menu_inicio
 from dcclue import menu_dcclue
+from turno import menu_turno
+from menu_habitacion import menu_habitacion
+from consultas import menu_consultas
+from pistas import menu_pistas
 
 class Estado_De_Juego:
-    def __init__(self, usuario, personaje, habitacion):
-        self.nombre_usuario = usuario
-        self.personaje_jugador = personaje
-        self.habitacion = habitacion
+    def __init__(self):
+        self.nombre_usuario = None
+        self.personaje_jugador = None
+        self.verdad = None
+        self.listas = None
+        self.personajes_con_pistas = None
+        self.habitacion = None
 
-menus = {"inicio":menu_inicio, "dcclue":menu_dcclue, "salir":sys.exit}
+def salir_del_juego(estado_de_juego):
+    print("Saliendo del juego...")
+    return None
+
+menus = {"inicio":menu_inicio, 
+         "dcclue":menu_dcclue, 
+         "salir":salir_del_juego, 
+         "turno": menu_turno,
+         "habitacion":menu_habitacion,
+         "consultas": menu_consultas,
+         "pistas": menu_pistas}
 estado = "inicio"
-estado_de_juego = Estado_De_Juego(None,None,None)
+estado_de_juego = Estado_De_Juego()
 while estado:
-    estado = menus[estado]()
+    estado = menus[estado](estado_de_juego)

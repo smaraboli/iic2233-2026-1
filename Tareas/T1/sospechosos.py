@@ -7,7 +7,7 @@ class Personaje(ObjetoAbstracto):
         self.respuesta_oficina = r_o
         self.respuesta_sala = r_s
         self.respuesta_patio = r_p
-        self.pistas = None
+        self.pistas = {"Inocentes": set(), "Armas": set(), "Habitaciones": set()}
     
     def agregar_pistas(self,pistas):
         self.pistas = pistas

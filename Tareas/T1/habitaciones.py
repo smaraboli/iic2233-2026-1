@@ -4,7 +4,7 @@ class Habitacion(ObjetoAbstracto):
     def __init__(self, nombre, tipo, pasaje_secreto):
         super().__init__(nombre, tipo)
         self.pasaje_secreto = pasaje_secreto
-
+        self.personas = None
 # class Oficina(Habitacion):
 #     def __init__(self, nombre, pasaje_secreto):
 #         super().__init__(nombre, pasaje_secreto)

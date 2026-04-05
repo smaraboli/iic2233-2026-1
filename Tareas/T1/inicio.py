@@ -6,7 +6,7 @@ from armas import abrir_armas, Arma
 from habitaciones import abrir_habitaciones, Habitacion
 from sospechosos import abrir_personajes, Personaje
 
-def menu_inicio():
+def menu_inicio(estado_de_juego):
     limpiar_terminal()
     print("""
 ------------------------------
@@ -29,9 +29,16 @@ Opciones disponibles:
         limpiar_terminal()
         nombre_jugador = pedir_nombre() # Nombre jugador
         listas = lectura_archivos_maestros() # Leer csv de armas, habitaciones y personajes
+        estado_de_juego.listas = listas
+        
         personaje_jugador, verdad, personajes_con_pistas = reparticion_de_pistas(listas) # Repartición de pistas
-        print("Tu personaje aleatorio ha sido escogido: "+ str(personaje_jugador))
         escribir_archivo_pistas(personajes_con_pistas) # Escribir archivo pistas.csv
+        
+        estado_de_juego.nombre_usuario = nombre_jugador
+        estado_de_juego.personaje_jugador = personaje_jugador
+        estado_de_juego.verdad = verdad
+        estado_de_juego.personajes_con_pistas = personajes_con_pistas
+        
         return "dcclue" # provisional
     
     elif opcion == "2": # Cargar partida
@@ -65,7 +72,7 @@ def lectura_archivos_maestros():
     lista_de_armas = abrir_armas()
     lista_de_habitaciones = abrir_habitaciones()
     lista_de_personajes = abrir_personajes()
-    return (lista_de_armas, lista_de_habitaciones, lista_de_personajes)
+    return [lista_de_armas, lista_de_habitaciones, lista_de_personajes]
 
 def pedir_opcion_inicio():
     while True:
