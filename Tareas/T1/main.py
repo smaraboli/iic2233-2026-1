@@ -20,6 +20,8 @@ class Estado_De_Juego:
         self.listas = None
         self.personajes_con_pistas = None
         self.habitacion = None
+        self.sospechoso_a_consultar = "Seleccione un sospechoso"
+        self.arma_a_consultar = "Seleccione un arma"
 
 def salir_del_juego(estado_de_juego):
     print("Saliendo del juego...")

@@ -103,7 +103,7 @@ def reparticion_de_pistas(listas):
         b = random.randint(0,len(listas_sin_verdad[0])-1) # Arma
         c = random.randint(0,len(listas_sin_verdad[0])-1) # Habitacion
         pistas = (listas_sin_verdad[2].pop(a),listas_sin_verdad[0].pop(b),listas_sin_verdad[1].pop(c))
-        personaje.agregar_pistas(pistas)
+        personaje.dar_pistas(pistas)
         personajes_con_pistas.append(personaje)
         
     return (personaje_jugador, verdad, personajes_con_pistas)
