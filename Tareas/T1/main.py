@@ -11,6 +11,7 @@ from turno import menu_turno
 from menu_habitacion import menu_habitacion
 from consultas import menu_consultas
 from pistas import menu_pistas
+from acusacion import menu_acusacion, menu_resultados
 
 class Estado_De_Juego:
     def __init__(self):
@@ -22,6 +23,7 @@ class Estado_De_Juego:
         self.habitacion = None
         self.sospechoso_a_consultar = "Seleccione un sospechoso"
         self.arma_a_consultar = "Seleccione un arma"
+        self.acusacion = {"Personaje": "Seleccione un personaje", "Arma": "Seleccione un arma", "Habitacion": "Seleccione una habtiacion"}
 
 def salir_del_juego(estado_de_juego):
     print("Saliendo del juego...")
@@ -33,7 +35,9 @@ menus = {"inicio":menu_inicio,
          "turno": menu_turno,
          "habitacion":menu_habitacion,
          "consultas": menu_consultas,
-         "pistas": menu_pistas}
+         "pistas": menu_pistas,
+         "acusacion": menu_acusacion,
+         "resultados": menu_resultados}
 estado = "inicio"
 estado_de_juego = Estado_De_Juego()
 while estado:

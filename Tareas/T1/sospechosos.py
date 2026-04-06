@@ -19,7 +19,10 @@ class Personaje(ObjetoAbstracto):
                 self.pistas[p].add(pista[1])
                 
     def responder_consulta(self,consulta):
-        if self.pistas[consulta[0]] == consulta[1]:
+        # print(f"Consulta: {consulta[1]}, {type(consulta[1])}")
+        # print(f"Lo que yo sé: {self.pistas[consulta[0]]}, {type(self.pistas[consulta[0]])}")
+        if self.pistas[consulta[0]].nombre == consulta[1].nombre: 
+            # Por alguna razón, comparar el objeto no es True, no se si es por diferencias en las pistas que tienen o por algo de Python
             return consulta[1]
         else:
             return None

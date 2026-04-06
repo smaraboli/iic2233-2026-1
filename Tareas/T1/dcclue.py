@@ -23,16 +23,27 @@ Seleccione una accion:
 """)
     opcion = pedir_opcion_dcclue()
     if opcion == "1":
-        print("Tirando los dados...\n")
         return "turno"
     elif opcion == "2":
         print("Mostrando historial...\n")
     elif opcion == "3":
         print("Guardando partida...\n")
     elif opcion == "4":
-        print("Intentando adivinar...\n")
+        return "acusacion"
     elif opcion == "5":
-        print("Mostrando información...\n")
+        print("Mostrando información...")
+        
+        print("\nPersonajes:")
+        mostrar(estado_de_juego, 2)
+        
+        print("\nArmas:")
+        mostrar(estado_de_juego, 0)
+        
+        print("\nHabitaciones:")
+        mostrar(estado_de_juego, 1)
+        
+        input("\nPresiona cualquier tecla para continuar...")
+        return "dcclue"
     elif opcion == "0":
         return "salir"
 
@@ -66,3 +77,5 @@ def pedir_opcion_dcclue():
 #     elif opcion == "0":
 #         print("Saliendo del juego...")
 #         break
+def mostrar(estado_de_juego, n):
+    for personaje in estado_de_juego.listas[n]: print(personaje.nombre+", "+personaje.tipo)

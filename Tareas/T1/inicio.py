@@ -89,7 +89,7 @@ def seleccionar_verdad(listas):
     a = random.randint(0,5) # Arma Asesina
     b = random.randint(0,5) # Habitacion
     c = random.randint(0,5) # Personaje Culpable
-    verdad = (listas[0].pop(a),listas[1].pop(b),listas[2].pop(c))
+    verdad = {"Arma":listas[0].pop(a),"Habitacion":listas[1].pop(b),"Personaje":listas[2].pop(c)}
     return (verdad, listas)
 
 def reparticion_de_pistas(listas):

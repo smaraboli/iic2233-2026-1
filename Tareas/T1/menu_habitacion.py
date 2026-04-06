@@ -30,7 +30,10 @@ Acciones disponibles:
         return "dcclue"
     
     elif opcion == "1":
-        return "consultas"
+        if estado_de_juego.habitacion.personas != "Nadie":
+            return "consultas"
+        else:
+            print("Intentas consultar a Nadie, pero no responde...") # Broma de La Odisea :D
     
     elif opcion == "2":
         return "pistas"

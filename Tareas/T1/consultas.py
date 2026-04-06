@@ -15,11 +15,12 @@ Consulta:
 [1] Elegir sospechoso
 [2] Elegir arma
 [3] Realizar consulta
+
 [4] Volver al menú anterior
 
 Seleccione una accion:
 """)
-    print(type(estado_de_juego.habitacion.personas))
+    # print(type(estado_de_juego.habitacion.personas))
     opcion = pedir_opcion_consultas(5)
     
     if opcion == "1":
@@ -37,6 +38,7 @@ Seleccione una accion:
         return "consultas"
     
     elif opcion == "3":
+        # Encontrar el numero de respuestas a dar
         if estado_de_juego.habitacion.tipo == "oficina":
             n_respuestas = int(estado_de_juego.habitacion.personas.respuesta_oficina)
         elif estado_de_juego.habitacion.tipo == "sala de clases":
@@ -47,34 +49,18 @@ Seleccione una accion:
         print("Como ",estado_de_juego.habitacion.personas,"es",
               estado_de_juego.habitacion.personas.tipo, ", responderá solo", 
               n_respuestas, "pregunta(s).")
-        consultas = [estado_de_juego.sospechoso_a_consultar, estado_de_juego.arma_a_consultar, estado_de_juego.habitacion]
-        i=0
-        while i < n_respuestas: 
-            no_seleccionado = False # Si no seleccionó una opcion de sospechoso/arma, no responder esa pregunta
-            if i == 0: # Personaje
-                if estado_de_juego.sospechoso_a_consultar == "Seleccione un sospechoso":
-                    i += 1
-                conector = "¿El crimen lo hizo"
-                llave = "Personajes"
-            elif i == 1: # Arma
-                if estado_de_juego.arma_a_consultar == "Seleccione un arma":
-                    i+=1
-                conector = "El arma asesina es"
-                llave = "Armas"
-            elif i == 2: # Habitacion
-                conector = "¿El crimen se realizó en"
-                llave = "Habitaciones"
-            print(f"Pregunta: {conector} {consultas[i]}?")
-            
-            respuesta = estado_de_juego.habitacion.personas.responder_consulta([i,consultas[i]])
-            if respuesta != None:
-                print(f"Respuesta: No. Mira mi pista: {respuesta}")
-                estado_de_juego.personaje_jugador.pistas[llave].add(respuesta) # Añade la pista
-            else:
-                print("No tengo información al respecto.")
-            i+=1
-            
-        input("Aprete cualquier tecla para continuar... ")
+        
+        # Responder la consulta
+        consultas = [estado_de_juego.sospechoso_a_consultar, 
+                     estado_de_juego.arma_a_consultar, 
+                     estado_de_juego.habitacion]
+        responder_consulta(n_respuestas, estado_de_juego.sospechoso_a_consultar, 
+                           estado_de_juego.arma_a_consultar, consultas, estado_de_juego)
+        
+        estado_de_juego.sospechoso_a_consultar = "Seleccione un sospechoso" # Para la siguiente ronda de consulta
+        estado_de_juego.arma_a_consultar = "Seleccione un arma"
+        
+        input("\nAprete cualquier tecla para continuar... ") # Para dar tiempo de leer antes del siguiente menú
         return "dcclue"
     elif opcion == "4":
         return "habitacion"
@@ -96,4 +82,26 @@ def mostrar(lista, estado_de_juego, llave):
                 opciones.append(objeto)
         n+=1
     return (n, opciones)
+
+def responder_consulta(n, sospechoso, arma, consultas, estado_de_juego):
+    preguntas = list()
+    if sospechoso != "Seleccione un sospechoso":
+        preguntas.append(["¿El crimen lo hizo", "Personajes", 0])
     
+    if arma != "Seleccione un arma":
+        preguntas.append(["¿El arma asesina es", "Armas", 1])
+        
+    preguntas.append(["¿El crimen se realizó en", "Habitaciones", 2])
+    
+    preguntas = preguntas[:n]
+    
+    for conector, llave, i in preguntas:
+        print(f"\nPregunta: {conector} {consultas[i]}?")
+        
+        respuesta = estado_de_juego.habitacion.personas.responder_consulta([i,consultas[i]])
+        
+        if respuesta is not None:
+            print(f"Respuesta: No. Mira mi pista: {respuesta}")
+            estado_de_juego.personaje_jugador.pistas[llave].add(respuesta) # Añade la pista
+        else:
+            print("No tengo información al respecto.")
