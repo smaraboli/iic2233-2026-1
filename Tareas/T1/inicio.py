@@ -29,7 +29,7 @@ Opciones disponibles:
         limpiar_terminal()
         nombre_jugador = pedir_nombre() # Nombre jugador
         listas = lectura_archivos_maestros() # Leer csv de armas, habitaciones y personajes
-        estado_de_juego.listas = listas
+        estado_de_juego.listas = copy.deepcopy(listas)
         
         personaje_jugador, verdad, personajes_con_pistas = reparticion_de_pistas(listas) # Repartición de pistas
         escribir_archivo_pistas(personajes_con_pistas) # Escribir archivo pistas.csv

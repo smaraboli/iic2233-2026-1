@@ -19,6 +19,7 @@ Consulta:
 
 Seleccione una accion:
 """)
+    print(type(estado_de_juego.habitacion.personas))
     opcion = pedir_opcion_consultas(5)
     
     if opcion == "1":
@@ -37,36 +38,42 @@ Seleccione una accion:
     
     elif opcion == "3":
         if estado_de_juego.habitacion.tipo == "oficina":
-            n_respuestas = estado_de_juego.habitacion.personas.respuesta_oficina
+            n_respuestas = int(estado_de_juego.habitacion.personas.respuesta_oficina)
         elif estado_de_juego.habitacion.tipo == "sala de clases":
-            n_respuestas = estado_de_juego.habitacion.personas.respuesta_sala
+            n_respuestas = int(estado_de_juego.habitacion.personas.respuesta_sala)
         elif estado_de_juego.habitacion.tipo == "patio":
-            n_respuestas = estado_de_juego.habitacion.personas.respuesta_patio
+            n_respuestas = int(estado_de_juego.habitacion.personas.respuesta_patio)
             
         print("Como ",estado_de_juego.habitacion.personas,"es",
               estado_de_juego.habitacion.personas.tipo, ", responderá solo", 
               n_respuestas, "pregunta(s).")
         consultas = [estado_de_juego.sospechoso_a_consultar, estado_de_juego.arma_a_consultar, estado_de_juego.habitacion]
         i=0
-        #arghh tengo que volver a esto con mente fresca
         while i < n_respuestas: 
             no_seleccionado = False # Si no seleccionó una opcion de sospechoso/arma, no responder esa pregunta
             if i == 0: # Personaje
                 if estado_de_juego.sospechoso_a_consultar == "Seleccione un sospechoso":
-                    no_seleccionado = True
+                    i += 1
                 conector = "¿El crimen lo hizo"
+                llave = "Personajes"
             elif i == 1: # Arma
                 if estado_de_juego.arma_a_consultar == "Seleccione un arma":
-                    no_seleccionado = True
+                    i+=1
                 conector = "El arma asesina es"
+                llave = "Armas"
             elif i == 2: # Habitacion
                 conector = "¿El crimen se realizó en"
-            if not no_seleccionado:
-                print(f"Pregunta: {conector} {consultas[i]}?")
-                estado_de_juego.habitacion.personas.responder_consulta([i,consultas[i]])
+                llave = "Habitaciones"
+            print(f"Pregunta: {conector} {consultas[i]}?")
+            
+            respuesta = estado_de_juego.habitacion.personas.responder_consulta([i,consultas[i]])
+            if respuesta != None:
+                print(f"Respuesta: No. Mira mi pista: {respuesta}")
+                estado_de_juego.personaje_jugador.pistas[llave].add(respuesta) # Añade la pista
+            else:
+                print("No tengo información al respecto.")
             i+=1
-            print(f"Respuesta:")
-            pass
+            
         input("Aprete cualquier tecla para continuar... ")
         return "dcclue"
     elif opcion == "4":
