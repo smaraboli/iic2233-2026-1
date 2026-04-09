@@ -1,10 +1,4 @@
 # Este será el archivo que se ejecutará para iniciar el juego
-import os
-import sys
-import random
-import copy
-
-
 from inicio import menu_inicio
 from dcclue import menu_dcclue
 from turno import menu_turno
@@ -12,6 +6,8 @@ from menu_habitacion import menu_habitacion
 from consultas import menu_consultas
 from pistas import menu_pistas
 from acusacion import menu_acusacion, menu_resultados
+from historial_de_consultas import menu_historial
+
 
 class Estado_De_Juego:
     def __init__(self):
@@ -23,21 +19,27 @@ class Estado_De_Juego:
         self.habitacion = None
         self.sospechoso_a_consultar = "Seleccione un sospechoso"
         self.arma_a_consultar = "Seleccione un arma"
-        self.acusacion = {"Personaje": "Seleccione un personaje", "Arma": "Seleccione un arma", "Habitacion": "Seleccione una habtiacion"}
+        self.acusacion = {"Personaje": "Seleccione un personaje",
+                          "Arma": "Seleccione un arma",
+                          "Habitacion": "Seleccione una habitacion"}
+        self.historial = list()
+
 
 def salir_del_juego(estado_de_juego):
     print("Saliendo del juego...")
     return None
 
-menus = {"inicio":menu_inicio, 
-         "dcclue":menu_dcclue, 
-         "salir":salir_del_juego, 
+
+menus = {"inicio": menu_inicio,
+         "dcclue": menu_dcclue,
+         "salir": salir_del_juego,
          "turno": menu_turno,
-         "habitacion":menu_habitacion,
+         "habitacion": menu_habitacion,
          "consultas": menu_consultas,
          "pistas": menu_pistas,
          "acusacion": menu_acusacion,
-         "resultados": menu_resultados}
+         "resultados": menu_resultados,
+         "historial": menu_historial}
 estado = "inicio"
 estado_de_juego = Estado_De_Juego()
 while estado:

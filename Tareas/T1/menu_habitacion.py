@@ -34,6 +34,7 @@ Acciones disponibles:
             return "consultas"
         else:
             print("Intentas consultar a Nadie, pero no responde...") # Broma de La Odisea :D
+            return "habitacion"
     
     elif opcion == "2":
         return "pistas"

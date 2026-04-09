@@ -1,6 +1,7 @@
 from inicio import limpiar_terminal
 from consultas import pedir_opcion_consultas
 
+
 def menu_acusacion(estado_de_juego):
     limpiar_terminal()
     print(f"""
@@ -25,7 +26,7 @@ Acusacion:
 Seleccione una accion:
 """)
     opcion = pedir_opcion_consultas(6)
-    
+
     if opcion == "1":
         print("Elige un sospechoso que acusar")
         n, opciones = mostrar(estado_de_juego, "Personajes", 2)
@@ -52,21 +53,24 @@ Seleccione una accion:
             print("Por favor complete su acusacion antes de realizarla.")
             input("\n Aprete cualquier tecla para continuar...")
             return "acusacion"
-        
+
         else:
-            return "resultados"    
-        
+            return "resultados"
+
     elif opcion == "5":
         return "dcclue"
-    
+
+
 def mostrar(estado_de_juego, llave, k):
     n = 1
-    sospechosos = list(set(estado_de_juego.listas[k]) - estado_de_juego.personaje_jugador.pistas[llave])
+    sospechosos = list(
+        set(estado_de_juego.listas[k]) - estado_de_juego.personaje_jugador.pistas[llave])
     for sospechoso in sospechosos:
         print(f"[{n}] {sospechoso}")
-        n+=1
-    return (n,sospechosos)
-    
+        n += 1
+    return (n, sospechosos)
+
+
 def menu_resultados(estado_de_juego):
     limpiar_terminal()
     veredicto = comparar_acusacion_y_verdad(estado_de_juego)
@@ -90,18 +94,18 @@ Seleccione una accion:
 """)
     opcion = pedir_opcion_consultas(2)
     if opcion == "1":
-        print("ahh historial de consultas aun no hecho")
+        return "historial"
     elif opcion == "0":
         return "inicio"
+
 
 def comparar_acusacion_y_verdad(estado_de_juego):
     bool_1 = estado_de_juego.acusacion["Personaje"] == estado_de_juego.verdad["Personaje"]
     bool_2 = estado_de_juego.acusacion["Arma"] == estado_de_juego.verdad["Arma"]
     bool_3 = estado_de_juego.acusacion["Habitacion"] == estado_de_juego.verdad["Habitacion"]
-    
+
     if bool_1 and bool_2 and bool_3:
         veredicto = "ganado"
     else:
         veredicto = "perdido"
     return (veredicto, (estado_de_juego.acusacion["Personaje"], estado_de_juego.verdad["Personaje"]), (estado_de_juego.acusacion["Arma"], estado_de_juego.verdad["Arma"]), (estado_de_juego.acusacion["Habitacion"], estado_de_juego.verdad["Habitacion"]))
-    

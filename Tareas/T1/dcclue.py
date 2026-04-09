@@ -1,7 +1,10 @@
 from inicio import limpiar_terminal
+
+
 def menu_dcclue(estado_de_juego):
     limpiar_terminal()
-    print("Tu personaje aleatorio ha sido escogido: "+ str(estado_de_juego.personaje_jugador))
+    print("Tu personaje aleatorio ha sido escogido: " +
+          str(estado_de_juego.personaje_jugador))
     print(f"""
 --------------------------------
           MENU DCClue
@@ -26,26 +29,28 @@ Seleccione una accion:
         return "turno"
     elif opcion == "2":
         print("Mostrando historial...\n")
+        return "historial"
     elif opcion == "3":
         print("Guardando partida...\n")
     elif opcion == "4":
         return "acusacion"
     elif opcion == "5":
         print("Mostrando información...")
-        
+
         print("\nPersonajes:")
         mostrar(estado_de_juego, 2)
-        
+
         print("\nArmas:")
         mostrar(estado_de_juego, 0)
-        
+
         print("\nHabitaciones:")
         mostrar(estado_de_juego, 1)
-        
+
         input("\nPresiona cualquier tecla para continuar...")
         return "dcclue"
     elif opcion == "0":
         return "salir"
+
 
 def pedir_opcion_dcclue():
     while True:
@@ -53,7 +58,6 @@ def pedir_opcion_dcclue():
         if opcion in [str(i) for i in range(6)]:
             return opcion
         print("Opción inválida, intenta de nuevo.")
-
 
 
 # Ejemplo de uso
@@ -78,4 +82,5 @@ def pedir_opcion_dcclue():
 #         print("Saliendo del juego...")
 #         break
 def mostrar(estado_de_juego, n):
-    for personaje in estado_de_juego.listas[n]: print(personaje.nombre+", "+personaje.tipo)
+    for personaje in estado_de_juego.listas[n]:
+        print(personaje.nombre+", "+personaje.tipo)

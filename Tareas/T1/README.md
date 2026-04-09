@@ -5,6 +5,8 @@
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+| 06/04 | Gran avance. Consultas, pistas, acusacion y resultados listos. |
+| 06/04 | Pequeño avance en consultas y pistas |
 | 05/04 | Menu consultas casi listo |
 | 05/04 | Menu habitacion y turno. Empezando con consultas y pistas |
 | 05/04 | Empezando menu dcclue, archivo pistas ya creado |
