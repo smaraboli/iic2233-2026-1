@@ -7,6 +7,7 @@ from consultas import menu_consultas
 from pistas import menu_pistas
 from acusacion import menu_acusacion, menu_resultados
 from historial_de_consultas import menu_historial
+from guardar_partida import guardar
 
 
 class Estado_De_Juego:
@@ -23,6 +24,24 @@ class Estado_De_Juego:
                           "Arma": "Seleccione un arma",
                           "Habitacion": "Seleccione una habitacion"}
         self.historial = list()
+        self.contador_historial = 0
+        self.n_rondas = 0
+
+    def partida_nueva(self):  # Al crear una nueva partida se inicia desde cero
+        self.nombre_usuario = None
+        self.personaje_jugador = None
+        self.verdad = None
+        self.listas = None
+        self.personajes_con_pistas = None
+        self.habitacion = None
+        self.sospechoso_a_consultar = "Seleccione un sospechoso"
+        self.arma_a_consultar = "Seleccione un arma"
+        self.acusacion = {"Personaje": "Seleccione un personaje",
+                          "Arma": "Seleccione un arma",
+                          "Habitacion": "Seleccione una habitacion"}
+        self.historial = list()
+        self.contador_historial = 0
+        self.n_rondas = 0
 
 
 def salir_del_juego(estado_de_juego):
@@ -39,7 +58,11 @@ menus = {"inicio": menu_inicio,
          "pistas": menu_pistas,
          "acusacion": menu_acusacion,
          "resultados": menu_resultados,
-         "historial": menu_historial}
+         "historial": menu_historial,
+         "guardar": guardar}
+
+# if name == __main__:
+
 estado = "inicio"
 estado_de_juego = Estado_De_Juego()
 while estado:

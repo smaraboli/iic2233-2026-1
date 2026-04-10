@@ -5,6 +5,7 @@ import copy
 from armas import abrir_armas, Arma
 from habitaciones import abrir_habitaciones, Habitacion
 from sospechosos import abrir_personajes, Personaje
+from guardar_partida import cargar
 
 
 def menu_inicio(estado_de_juego):
@@ -28,6 +29,9 @@ Opciones disponibles:
 
     elif opcion == "1":  # Crear nueva partida
         limpiar_terminal()
+        estado_de_juego.partida_nueva()
+
+        print("¡Haz empezado una nueva partida! ¿Cuál es tu nombre, detective?\n")
         nombre_jugador = pedir_nombre()  # Nombre jugador
         # Leer csv de armas, habitaciones y personajes
         listas = lectura_archivos_maestros()
@@ -38,6 +42,7 @@ Opciones disponibles:
 
         personaje_jugador, verdad, personajes_con_pistas = reparticion_de_pistas(
             listas)  # Repartición de pistas
+
         # Escribir archivo pistas.csv
         escribir_archivo_pistas(personajes_con_pistas)
 
@@ -46,10 +51,25 @@ Opciones disponibles:
         estado_de_juego.verdad = verdad
         estado_de_juego.personajes_con_pistas = personajes_con_pistas
 
-        return "dcclue"  # provisional
+        return "dcclue"
 
     elif opcion == "2":  # Cargar partida
-        pass
+        estado_de_juego.partida_nueva()
+        # Leer csv de armas, habitaciones y personajes
+        listas = lectura_archivos_maestros()
+        if listas == None:
+            print("Saliendo del juego por falla en la lectura de los archivos maestros")
+            return "salir"
+        estado_de_juego.listas = copy.deepcopy(listas)
+
+        print("Por favor ingresa el nombre de la partida que quieres cargar.")
+        print("Recuerda que el nombre de la partida es tu nombre de usuario.")
+        resultado = None
+        while resultado == None:
+            nombre_archivo = pedir_nombre()
+            resultado = cargar(estado_de_juego, nombre_archivo)
+
+        return "dcclue"
 
 
 def limpiar_terminal():
@@ -60,7 +80,6 @@ def limpiar_terminal():
 def pedir_nombre():
     permitido_str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ12334567890"
     permitido = set(permitido_str)  # búsqueda es más rápida en set
-    print("¡Haz empezado una nueva partida! ¿Cuál es tu nombre, detective?\n")
     error = False
     while True:
         nombre_jugador = input()
@@ -135,8 +154,12 @@ def reparticion_de_pistas(listas):
 def escribir_archivo_pistas(personajes_con_pistas):
     lista_a_escribir = list()
     for personaje in personajes_con_pistas:
-        lista_a_escribir.append(
-            f"{personaje.nombre},{personaje.tipo},{personaje.pistas[0]},{personaje.pistas[1]},{personaje.pistas[2]}\n")
+        nombre = personaje.nombre
+        tipo = personaje.tipo
+        p1 = personaje.pistas[0]
+        p2 = personaje.pistas[1]
+        p3 = personaje.pistas[2]
+        lista_a_escribir.append(f"{nombre},{tipo},{p1},{p2},{p3}\n")
     with open(os.path.join("data", "pistas.csv"), "w") as archivo:
         archivo.write(
             "nombre_personaje,tipo_personaje,pista_personaje,pista_arma,pista_sala\n")

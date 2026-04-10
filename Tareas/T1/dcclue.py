@@ -26,14 +26,18 @@ Seleccione una accion:
 """)
     opcion = pedir_opcion_dcclue()
     if opcion == "1":
+        estado_de_juego.n_rondas += 1
         return "turno"
+
     elif opcion == "2":
-        print("Mostrando historial...\n")
         return "historial"
+
     elif opcion == "3":
-        print("Guardando partida...\n")
+        return "guardar"
+
     elif opcion == "4":
         return "acusacion"
+
     elif opcion == "5":
         print("Mostrando información...")
 
@@ -48,6 +52,7 @@ Seleccione una accion:
 
         input("\nPresiona cualquier tecla para continuar...")
         return "dcclue"
+
     elif opcion == "0":
         return "salir"
 
