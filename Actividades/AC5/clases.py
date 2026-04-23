@@ -147,10 +147,10 @@ class Carrera:
         for eq in self.equipos.values():  # Así hacer join??
             eq.ultimo.join()
 
-        print('AAAAAAAAA')
+        print('AAAAAAAAA')  # print de depuración
 
         for equipo in self.equipos.values():
-            print(len(self.timestamps_llegada))
+            print(len(self.timestamps_llegada))  # prints de desesperación
             print(equipo.nombre, self.timestamps_llegada)
             tiempos_finales[equipo.nombre] = self.timestamps_llegada[equipo.nombre] - tiempo_inicio
 
