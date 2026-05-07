@@ -4,6 +4,7 @@ import json
 
 app = Flask(__name__)
 
+
 @app.route("/controles", methods=["GET"])
 def get_lista_de_controles() -> Response:
     """
@@ -18,6 +19,7 @@ def get_lista_de_controles() -> Response:
     response = json.dumps(controles)
     return Response(status=200, response=response, content_type='application/json')
 
+
 @app.route("/controles/<string:nombre_control>", methods=["GET"])
 def get_control(nombre_control) -> Response:
     """
@@ -26,7 +28,16 @@ def get_control(nombre_control) -> Response:
     los detalles del control contenidos en el archivo
     correspondiente cargando el archivo json
     """
-    pass
+    path_control = Path("controles/" + nombre_control)
+    if path_control.exists():
+        with open(path_control, "r") as archivo:
+            dict_control = json.load(archivo)  # Deserializo
+        dict_control_json = json.dumps(dict_control)  # Vuelvo a serializar
+        return Response(status=200, response=dict_control_json, content_type='application/json')
+    mensaje = {"Mensaje": f"Control no encontrado: {nombre_control}"}
+    mensaje_json = json.dumps(mensaje)
+    return Response(status=404, response=mensaje_json, content_type='application/json')
+
 
 @app.route("/controles/<string:nombre_control>", methods=["POST"])
 def post_control_answer(nombre_control) -> Response:
@@ -37,7 +48,29 @@ def post_control_answer(nombre_control) -> Response:
     en formato lista.
     Retorna un Response con un mensaje en formato json
     """
-    pass
+    alumno = request.args.get("alumno")
+    path_control = Path("controles/" + nombre_control)
+    if not path_control.is_file():
+        mensaje = {
+            "Mensaje": f"Control no encontrado: controles/{nombre_control}"}
+        mensaje_json = json.dumps(mensaje)
+        return Response(status=404, response=mensaje_json, content_type='application/json')
+
+    path_respuesta = Path("respuestas/" + alumno +
+                          "-" + nombre_control + ".json")
+    if path_respuesta.is_file():
+        mensaje_2 = {"Mensaje": f"No se pueden sobreescribir las respuestas"}
+        mensaje_2_json = json.dumps(mensaje_2)
+        return Response(status=409, response=mensaje_2_json, content_type='application/json')
+
+    body_data = request.get_json(force=True)
+
+    with open(path_respuesta, "w") as archivo:
+        json.dump(body_data, archivo)
+    mensaje_3 = {"Mensaje": "Respuesta guardada correctamente"}
+    mensaje_3_json = json.dumps(mensaje_3)
+    return Response(status=200, response=mensaje_3_json, content_type='application/json')
+
 
 if __name__ == "__main__":
     app.run(host="localhost", port=4444)
