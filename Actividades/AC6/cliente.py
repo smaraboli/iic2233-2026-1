@@ -26,7 +26,8 @@ class Cliente:
         Llama al endpoint del servidor que obtiene los detalles
         del control. La respuesta obtenida es en json
         """
-        respuesta = requests.get(self.base_url + "/controles/"+nombre_control)
+        respuesta = requests.get(
+            self.base_url + "/controles/" + nombre_control)
         return (respuesta.status_code, respuesta.json())
 
     def post_respuestas_control(
@@ -40,4 +41,6 @@ class Cliente:
         El post debe enviar las respuestas a través del body, y el 
         nombre del alumno en la url rel request
         """
-        pass
+        respuesta = requests.post(self.base_url + "/controles/" + nombre_control + "?alumno=" + alumno,
+                                  data=json.dumps(respuestas))
+        return (respuesta.status_code, respuesta.json())
