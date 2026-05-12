@@ -1,11 +1,34 @@
 # Tarea 2: DCCornucopia ⚡🐁⭕
 
-`Desarrolla el archivo aquí utilizando lo estipulado en el archivo "README_inicial.md`
+## Consideraciones generales
+
+
+## Cosas implementadas y no implementadas
+
+🟠✅❌
+
+### ✅ Carga de datos
+
+
+### 🟠 Consultas que usan sólo datos de archivos
+
+
+### Consultas de ejecución y simulación
+
+
+### Interfaz Gráfica e Interacción
+
+## Uso de IA
 
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
-| 12/05 | tests 01, 03 y 04, 02 está casi pero no lo he logrado, tb READ_ME y .gitignore|
+
+| 12/05 |tests 05 y 06 listos, 02 aún no, mejoras leves al READ_ME|
+
+| 12/05 | tests 01, 03 y 04, 02 está casi pero no lo he logrado, tb READ_ME y .gitignore |
+
 | 10/05 | tests 00 y nodoligado listosgit status |
+
 | 30/04 | Se sube la tarea al Syllabus. |
 

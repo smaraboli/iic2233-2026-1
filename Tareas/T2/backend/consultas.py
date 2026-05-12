@@ -193,13 +193,60 @@ def juguetes_productivos(generador_juguete_recurso: Generator,
 
 def habitats_de_interes(generador_juguete: Generator,
                         generador_juguete_habitat: Generator) -> Generator:
-
-    pass
+    lista_juguetes = {juguete.id_juguete for juguete in generador_juguete}
+    habitats_ya_mostrados = set()
+    for juguete_habitat in generador_juguete_habitat:
+        if juguete_habitat.id_juguete not in lista_juguetes:
+            if juguete_habitat.id_habitat not in habitats_ya_mostrados:
+                habitats_ya_mostrados.add(juguete_habitat.id_habitat)
+                yield juguete_habitat.id_habitat
 
 
 def cadena_creacion(generador_juguete_recurso: Generator, generador_recurso_recurso: Generator,
                     id_recurso: int) -> dict:
-    pass
+    lista_juguete_recurso = list(generador_juguete_recurso)
+    lista_recurso_recurso = list(generador_recurso_recurso)
+
+    def busqueda(id_r):
+        # Búsqueda de todos los juguetes que crean el recurso
+        juguetes = tuple(
+            juguete_recurso.id_juguete
+            for juguete_recurso in lista_juguete_recurso
+            if juguete_recurso.id_recurso == id_r
+        )
+
+        # Buscamos el primer recurso_recurso que tenga receta,
+        # Si no tiene, devuelve None
+        receta = next(
+            (recurso_recurso
+             for recurso_recurso in lista_recurso_recurso
+             if recurso_recurso.id_recurso == id_r),
+            None
+        )
+
+        if receta is None:  # Condición de término
+            return {
+                id_r: {
+                    "recursos": {},
+                    "juguetes": juguetes
+                }
+            }
+
+        # Búsqueda de sub recursos
+        dict_recursos = {}
+        for sub_id, _ in receta.recursos:
+            sub = busqueda(sub_id)
+            dict_recursos[sub_id] = sub[sub_id]
+
+        # Dict final
+        return {
+            id_r: {
+                "recursos": dict_recursos,
+                "juguetes": juguetes
+            }
+        }
+
+    return busqueda(id_recurso)
 
 
 def juguetes_a_aparecer(generador_juguete_habitat: Generator, generador_periodo_dia: Generator,

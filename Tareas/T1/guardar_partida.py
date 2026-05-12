@@ -26,23 +26,26 @@ def guardar(estado_de_juego):
     lista_a_escribir.append("Personaje Jugador: ")
     jugador = estado_de_juego.personaje_jugador
     personajes = jugador.pistas["Personajes"]
+    personajes_str = ""
     for p in personajes:
         if not isinstance(p, str):
-            personajes_str = ",".join(p.nombre)
+            personajes_str += f"_{p.nombre}"
         else:
-            personajes_str = p
+            personajes_str += f"_{p}"
     armas = jugador.pistas["Armas"]
+    armas_str = ""
     for a in armas:
         if not isinstance(a, str):
-            armas_str = ",".join(a.nombre)
+            armas_str += f"_{a.nombre}"
         else:
-            armas_str = a
+            armas_str += f"_{a}"
     habitaciones = jugador.pistas["Habitaciones"]
+    habitaciones_str = " "
     for h in habitaciones:
         if not isinstance(h, str):
-            habitaciones_str = ",".join(h.nombre)
+            habitaciones_str += f"_{h.nombre}"
         else:
-            habitaciones_str = h
+            habitaciones_str += f"_{h}"
     lista_a_escribir.append(
         f"{jugador.nombre}, {jugador.tipo}, {personajes_str}, {armas_str}, {habitaciones_str}")
 

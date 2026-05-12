@@ -56,11 +56,16 @@ Seleccione una accion:
     elif opcion == "0":
         return "salir"
 
+    elif opcion == "/admin":
+        print(estado_de_juego.verdad)
+        input("Presione enter para continuar...")
+        return "dcclue"
+
 
 def pedir_opcion_dcclue():
     while True:
         opcion = input("> ")
-        if opcion in [str(i) for i in range(6)]:
+        if opcion in [str(i) for i in range(6)] or opcion == "/admin":
             return opcion
         print("Opción inválida, intenta de nuevo.")
 
