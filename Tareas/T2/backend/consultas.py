@@ -31,6 +31,7 @@ def cargar_habitat_objeto(path: str) -> Generator[HabitatObjeto, None, None]:
             yield HabitatObjeto(int(id_habitat), tuple(
                 tuple(
                     int(a) if a != "" else 0 for a in objeto
+                    # que pasa si hay más de XX objetos?
                     + ["0"])[:2] for objeto in objetos))
 
 
@@ -80,26 +81,119 @@ def cargar_periodo_dia(path: str) -> Generator[PeriodoDia, None, None]:
             yield PeriodoDia(int(id_periodo_dia), nombre, duracion)
 
 
-def ahora_es(generador_perio_dia: Generator, minutos: int) -> tuple:
-    pass
+def hora_a_int(hora: str) -> int:
+    hrs, mins = hora.strip().split(":")
+    return int(hrs) * 60 + int(mins)
+
+
+def int_a_hora(minutos: int) -> str:
+    return f"{(minutos // 60):02d}:{(minutos % 60):02d}"
+
+
+def ahora_es(generador_periodo_dia: Generator, minutos: int) -> tuple:
+    periodos = list(generador_periodo_dia)
+    total_dia = 0
+    duraciones = []
+    for p in periodos:
+        d = hora_a_int(p.duracion)
+        duraciones.append(d)
+        total_dia += d
+
+    dia_actual = minutos // total_dia
+    minutos_restantes = minutos % total_dia
+    hora_actual = int_a_hora(minutos_restantes)
+
+    acumulado = 0
+    for p, d in zip(periodos, duraciones):
+        if acumulado + d > minutos_restantes:
+            periodo_actual = p
+            duracion_actual = d
+            break
+        acumulado += d
+
+    hora_inicio_periodo_dia = int_a_hora(acumulado)
+    hora_fin_periodo_dia = int_a_hora(acumulado + duracion_actual)
+
+    return (dia_actual, hora_actual, periodo_actual.nombre,
+            hora_inicio_periodo_dia, hora_fin_periodo_dia)
 
 
 def recursos_a_partir_de_recurso(generador_recurso_recurso: Generator,
                                  id_recurso: int) -> Generator:
-    pass
+    # lista_maestra = []
+    # for recurso_recurso in generador_recurso_recurso:
+    #     for tupla in recurso_recurso.recursos:
+    #         if tupla[0] == id_recurso:
+    #             lista_maestra.append(
+    #                 (recurso_recurso.id_recurso, [recurso_recurso.id_afinidad], tupla[1]))
+
+    # yield from (((a[0], tuple(a[1]), a[2]) for a in lista_maestra))
+    data = list(generador_recurso_recurso)
+    visitados = set()
+
+    def recursion(id_actual, afinidades):
+        for recurso_recurso in data:
+            for tupla in recurso_recurso.recursos:
+                if tupla[0] == id_actual:
+                    # Evitar duplicación
+                    nuevo_id = recurso_recurso.id_recurso
+                    if nuevo_id in visitados:
+                        continue
+                    visitados.add(nuevo_id)
+
+                    # Añadir afinidades
+                    nuevas_afinidades = afinidades + (tupla[1],)
+
+                    resultado = (
+                        recurso_recurso.id_recurso,
+                        (nuevas_afinidades),
+                        tupla[1]
+                    )
+
+                    yield resultado
+
+                    yield from recursion(
+                        recurso_recurso.id_recurso,
+                        tuple(sorted(nuevas_afinidades))
+                    )
+
+    yield from recursion(id_recurso, ())
 
 
 def juguetes_producen(generador_juguete_recurso: Generator, id_recurso: int) -> Generator:
-    pass
+    for juguete_recurso in generador_juguete_recurso:
+        if juguete_recurso.id_recurso == id_recurso:
+            yield juguete_recurso.id_juguete
 
 
 def juguetes_productivos(generador_juguete_recurso: Generator,
                          minimo: float | None = None) -> Generator:
-    pass
+    if minimo is None:
+        productividad_max = None
+        mejores = []
+        for juguete_recurso in generador_juguete_recurso:
+            productividad = juguete_recurso.cantidad / \
+                hora_a_int(juguete_recurso.tiempo_espera)
+            if productividad_max is None or productividad > productividad_max:
+                productividad_max = productividad
+                mejores = [juguete_recurso.id_juguete]
+            elif productividad == productividad_max:
+                mejores.append(juguete_recurso.id_juguete)
+
+        mejores = sorted(mejores)
+        yield from (m for m in mejores)
+
+    else:
+        for juguete_recurso in generador_juguete_recurso:
+            productividad = juguete_recurso.cantidad / \
+                hora_a_int(juguete_recurso.tiempo_espera)
+            if productividad > minimo:
+                yield juguete_recurso.id_juguete
 
 
 def habitats_de_interes(generador_juguete: Generator,
                         generador_juguete_habitat: Generator) -> Generator:
+
     pass
 
 
