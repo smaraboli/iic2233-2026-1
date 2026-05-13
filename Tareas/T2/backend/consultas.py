@@ -251,7 +251,72 @@ def cadena_creacion(generador_juguete_recurso: Generator, generador_recurso_recu
 
 def juguetes_a_aparecer(generador_juguete_habitat: Generator, generador_periodo_dia: Generator,
                         id_habitat: int, momento_dia: int = 0) -> Generator:
-    pass
+    lista_juguete_habitat = list(generador_juguete_habitat)
+    lista_periodo_dia = list(generador_periodo_dia)
+
+    lista_maestra = []
+
+    duraciones = []
+    for periodo_dia in lista_periodo_dia:
+        duraciones.append(hora_a_int(periodo_dia.duracion))
+    duracion_dia = sum(duraciones)
+
+    for juguete_habitat in lista_juguete_habitat:
+        if juguete_habitat.id_habitat == id_habitat:
+            minutos_restantes = (
+                momento_dia + hora_a_int(juguete_habitat.tiempo_espera)) % duracion_dia
+
+            acumulado = 0
+            id_periodo_aparicion = "nada"
+            for p, d in zip(lista_periodo_dia, duraciones):
+                if acumulado + d > minutos_restantes:
+                    id_periodo_aparicion = p.id_periodo_dia
+                    break
+                acumulado += d
+
+            if id_periodo_aparicion in juguete_habitat.ids_periodo_dia:
+                # Periodo es válido
+                lista_maestra.append(
+                    (juguete_habitat.id_juguete, hora_a_int(juguete_habitat.tiempo_espera)))
+
+            else:
+                # Encontramos el siguiente periodo válido
+                listo = False
+                for id_periodo in sorted(juguete_habitat.ids_periodo_dia):
+                    if id_periodo > id_periodo_aparicion:
+                        # Mismo dia
+                        id_periodo_aparicion = id_periodo
+                        listo = True
+                        break
+
+                if listo:  # Mismo dia
+                    n = 0
+                    for periodo_dia in lista_periodo_dia:
+                        if id_periodo_aparicion == periodo_dia.id_periodo_dia:
+                            break
+                        n += 1
+
+                    nuevo_tiempo = sum(
+                        duraciones[:n+1]) - (momento_dia % duracion_dia)
+                    lista_maestra.append(
+                        (juguete_habitat.id_juguete, nuevo_tiempo))
+
+                else:
+                    # Dia siguiente
+                    id_periodo_aparicion = sorted(
+                        juguete_habitat.ids_periodo_dia)[0]
+
+                    n = 0
+                    for periodo_dia in lista_periodo_dia:
+                        if id_periodo_aparicion == periodo_dia.id_periodo:
+                            break
+                        n += 1
+                    nuevo_tiempo = duracion_dia + \
+                        sum(duraciones[:n+1]) - (momento_dia % duracion_dia)
+                    lista_maestra.append(
+                        (juguete_habitat.id_juguete, nuevo_tiempo))
+
+    yield from sorted(lista_maestra, key=lambda x: (x[1], x[0]))
 
 
 def juguetes_autosuficientes(generador_juguete: Generator,
@@ -259,7 +324,53 @@ def juguetes_autosuficientes(generador_juguete: Generator,
                              generador_objeto_recurso: Generator,
                              generador_juguete_recurso: Generator,
                              generador_recurso_recurso: Generator) -> Generator:
-    pass
+    lista_jo = list(generador_juguete_objeto)
+    lista_obj_rec = list(generador_objeto_recurso)
+    lista_jr = list(generador_juguete_recurso)
+    lista_rr = list(generador_recurso_recurso)
+    resultado = []
+    for juguete in generador_juguete:
+        # Recurso base
+        recurso_base = None  # Por si acaso
+        for jr in lista_jr:
+            if jr.id_juguete == juguete.id_juguete:
+                recurso_base = jr.id_recurso
+                break
+
+        if recurso_base is None:
+            continue
+
+        # Recursos posibles a partir del base:
+        recursos_disponibles = {recurso_base}
+        cambio = True
+        while cambio:
+            cambio = False
+            for rr in lista_rr:
+                if rr.id_afinidad in juguete.afinidades:
+                    if set(receta[0] for receta in rr.recursos) <= recursos_disponibles:
+                        if rr.id_recurso not in recursos_disponibles:
+                            recursos_disponibles.add(rr.id_recurso)
+                            cambio = True
+
+        # Encontramos favoritos
+        objetos_favoritos = []
+        for jo in lista_jo:
+            if jo.id_juguete == juguete.id_juguete:
+                objetos_favoritos.append(jo.id_objeto)
+
+        recursos_favorito = []  # Por si acaso
+        for favorito in objetos_favoritos:
+            # Recursos para fabricar objeto
+            for obj_rec in lista_obj_rec:
+                if obj_rec.id_objeto == favorito:
+                    # tuplas (id_recurso, cantidad)
+                    recursos_favorito = obj_rec.recursos
+                    break
+            if set(recurso[0] for recurso in recursos_favorito) <= recursos_disponibles:
+                resultado.append(juguete.id_juguete)
+                break
+
+    yield from sorted(resultado)
 
 
 def habitat_eventualmente_creables(generador_juguete: Generator,
@@ -267,7 +378,56 @@ def habitat_eventualmente_creables(generador_juguete: Generator,
                                    generador_recurso_recurso: Generator,
                                    generador_objeto_recurso: Generator,
                                    generador_habitat_objeto: Generator) -> Generator:
-    pass
+    lista_j = list(generador_juguete)
+    lista_jr = list(generador_juguete_recurso)
+    lista_rr = list(generador_recurso_recurso)
+    lista_obj_rec = list(generador_objeto_recurso)
+    lista_ho = list(generador_habitat_objeto)
+    # Recursos base
+    recursos_base = set()
+    afinidades_totales = set()
+    for juguete in lista_j:
+        # Recurso base
+        for afinidad in juguete.afinidades:
+            afinidades_totales.add(afinidad)
+        for jr in lista_jr:
+            if jr.id_juguete == juguete.id_juguete:
+                recursos_base.add(jr.id_recurso)
+                break
+    print("Afinidades:" + str(afinidades_totales))
+
+    # Recursos posibles
+    recursos_disponibles = set(recursos_base)
+    cambio = True
+    while cambio:
+        cambio = False
+        for rr in lista_rr:
+            # print("Intentando:", rr.id_recurso)
+            # print("Afinidad:", rr.id_afinidad)
+            # print("Ingredientes:", rr.recursos)
+            # print("Disponibles:", recursos_disponibles)
+            if rr.id_afinidad in afinidades_totales:
+                if set(receta[0] for receta in rr.recursos) <= recursos_disponibles:
+                    if rr.id_recurso not in recursos_disponibles:
+                        recursos_disponibles.add(rr.id_recurso)
+                        cambio = True
+
+    # print("Recursos", recursos_disponibles)
+    # Objetos posibles
+    objetos_disponibles = set()
+    for objeto_recurso in lista_obj_rec:
+        if set(receta[0] for receta in objeto_recurso.recursos) <= recursos_disponibles:
+            objetos_disponibles.add(objeto_recurso.id_objeto)
+
+    # print("Objetos", objetos_disponibles)
+    # Habitats posibles
+    # n = 0
+    for habitat_objeto in lista_ho:
+        # print("Recurso Habitat", habitat_objeto.objetos)
+        # print(n)
+        # n += 1
+        if set(receta[0]for receta in habitat_objeto.objetos if receta[1] > 0) <= objetos_disponibles:
+            yield habitat_objeto.id_habitat
 
 
 def avanzar_produccion(generador_juguete_recurso: Generator,
@@ -275,6 +435,7 @@ def avanzar_produccion(generador_juguete_recurso: Generator,
                        JugueteProductor: NodoLigado | None,
                        objetos: set,
                        minutos: int = 1) -> Generator:
+
     pass
 
 
