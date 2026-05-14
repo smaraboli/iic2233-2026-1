@@ -24,6 +24,8 @@
 
 | Fecha | Actualización |
 
+| 13/05 | test 10 bien, 02, 08 y 11 aún no |
+
 | 12/05 | tests 08 y 09, 02 y 08 aún no, pregunté por una discussion algo acerca de la 09 RECORDAR |
 
 | 12/05 | tests 05 y 06 listos, 02 aún no, mejoras leves al READ_ME |

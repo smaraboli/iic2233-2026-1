@@ -34,3 +34,27 @@ class NodoLigado(NodoLigadoAbstracto):
             return None
 
         return self.siguiente.buscar(id)
+
+
+# class Habitat(NodoLigado):
+#     def __init__(self, id, siguiente, tiempo_presente):
+#         super().__init__(id, siguiente)
+#         self.tiempo_presente = tiempo_presente
+
+
+# class JugueteProductor(NodoLigado):
+#     def __init__(self, id, siguiente, tiempo_actual):
+#         super().__init__(id, siguiente)
+#         self.tiempo_actual = tiempo_actual
+
+
+# class Objeto(NodoLigado):
+#     def __init__(self, id, siguiente, cantidad):
+#         super().__init__(id, siguiente)
+#         self.cantidad = cantidad
+
+
+# class Recurso(NodoLigado):
+#     def __init__(self, id, siguiente, cantidad):
+#         super().__init__(id, siguiente)
+#         self.cantidad = cantidad
