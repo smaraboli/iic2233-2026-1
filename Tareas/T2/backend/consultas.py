@@ -394,7 +394,7 @@ def habitat_eventualmente_creables(generador_juguete: Generator,
             if jr.id_juguete == juguete.id_juguete:
                 recursos_base.add(jr.id_recurso)
                 break
-    print("Afinidades:" + str(afinidades_totales))
+    # print("Afinidades:" + str(afinidades_totales))
 
     # Recursos posibles
     recursos_disponibles = set(recursos_base)
@@ -427,6 +427,7 @@ def habitat_eventualmente_creables(generador_juguete: Generator,
         # print(n)
         # n += 1
         if set(receta[0]for receta in habitat_objeto.objetos if receta[1] > 0) <= objetos_disponibles:
+            # if receta[1] > 0
             yield habitat_objeto.id_habitat
 
 
@@ -528,7 +529,24 @@ def crear_recursos(generador_juguete_recurso: Generator,
 
 
 def agregar_recursos(recurso: NodoLigado | None, nuevos_recursos: tuple) -> object:
-    pass
+    for tupla in nuevos_recursos:
+
+        if recurso is None:
+            recurso = NodoLigado(tupla[0], None)
+            recurso.cantidad = tupla[1]
+            continue
+
+        busqueda = recurso.buscar(tupla[0])
+
+        if busqueda is None:
+            nuevo_recurso = NodoLigado(tupla[0], None)
+            nuevo_recurso.cantidad = tupla[1]
+            recurso.insertar(nuevo_recurso)
+
+        else:
+            busqueda.cantidad += tupla[1]
+
+    return recurso
 
 
 def por_aparecer(generador_juguete: Generator, Habitat: NodoLigado | None, generador_juguete_habitat: Generator,
@@ -539,6 +557,44 @@ def por_aparecer(generador_juguete: Generator, Habitat: NodoLigado | None, gener
 def habitat_creables(generador_juguete: Generator, generador_juguete_recurso: Generator,
                      generador_recurso_recurso: Generator, generador_objeto_recurso: Generator,
                      generador_habitat_objeto: Generator, Recurso: NodoLigado | None) -> Generator:
+    # Como no se puede avanzar el tiempo, los juguetes presentes solo nos sirven por sus afinidades
+    lista_j = list(generador_juguete)
+    lista_jr = list(generador_juguete_recurso)
+    lista_rr = list(generador_recurso_recurso)
+    lista_obj_rec = list(generador_objeto_recurso)
+
+    afinidades_totales = set()
+    for juguete in lista_j:
+        # Recurso base
+        for afinidad in juguete.afinidades:
+            afinidades_totales.add(afinidad)
+
+    # De atrás hacia delante:
+    for ho in generador_habitat_objeto:
+        for objeto in ho.objetos:
+            for obj_rec in lista_obj_rec:
+                if obj_rec.id_objeto == objeto:
+                    recursos = obj_rec.recursos
+                    break
+            for recurso in recursos:
+                for rr in lista_rr:
+                    pass
+
+    recursos_disponibles = set()
+    cambio = True
+    while cambio:
+        cambio = False
+        for rr in lista_rr:
+            # print("Intentando:", rr.id_recurso)
+            # print("Afinidad:", rr.id_afinidad)
+            # print("Ingredientes:", rr.recursos)
+            # print("Disponibles:", recursos_disponibles)
+            if rr.id_afinidad in afinidades_totales:
+                if set(receta[0] for receta in rr.recursos) <= recursos_disponibles:
+                    if rr.id_recurso not in recursos_disponibles:
+                        recursos_disponibles.add(rr.id_recurso)
+                        cambio = True
+
     pass
 
 

@@ -24,6 +24,8 @@
 
 | Fecha | Actualización |
 
+| 14/05 | test 12 bien, 02, 08, 11, 13 y 14 aún no |
+
 | 13/05 | test 10 bien, 02, 08 y 11 aún no |
 
 | 12/05 | tests 08 y 09, 02 y 08 aún no, pregunté por una discussion algo acerca de la 09 RECORDAR |
