@@ -2,6 +2,7 @@
 
 ## Consideraciones generales
 
+El código se implementó parcialmente, lográndose la mayoría del backend, pero nada del frontend.
 
 ## Cosas implementadas y no implementadas
 
@@ -42,6 +43,8 @@ No hay otro archivo que inicializar para el frontend porque esta parte no se imp
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+
+| 15/05 | ups me faltaron las Consideraciones Generales del README... |
 
 | 15/05 | test 02 completado. Faltan 08, 11, 13, 15 y 16. Actualicé el README.md como si fuera a entregar... pero dieron más plazo :D asi que ojalá lo cambie más tarde para ir añadiendo y completando la tarea! |
 
