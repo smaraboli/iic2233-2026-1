@@ -124,7 +124,8 @@ def agregar_recursos(recurso: NodoLigado | None, nuevos_recursos: tuple) -> obje
     return recurso
 
 
-def por_aparecer(generador_juguete: Generator, Habitat: NodoLigado | None, generador_juguete_habitat: Generator,
+def por_aparecer(generador_juguete: Generator, Habitat: NodoLigado | None,
+                 generador_juguete_habitat: Generator,
                  generador_periodo_dia: Generator, momento_dia: int = 0) -> Generator:
     pass
 
@@ -132,9 +133,10 @@ def por_aparecer(generador_juguete: Generator, Habitat: NodoLigado | None, gener
 def habitat_creables(generador_juguete: Generator, generador_juguete_recurso: Generator,
                      generador_recurso_recurso: Generator, generador_objeto_recurso: Generator,
                      generador_habitat_objeto: Generator, Recurso: NodoLigado | None) -> Generator:
-    # Como no se puede avanzar el tiempo, los juguetes presentes solo nos sirven por sus afinidades
+    # Como no se puede avanzar el tiempo,
+    # los juguetes presentes solo nos sirven por sus afinidades
     lista_j = list(generador_juguete)
-    lista_jr = list(generador_juguete_recurso)
+    lista_jr = list(generador_juguete_recurso)  # No sé para que lo dan...
     lista_rr = list(generador_recurso_recurso)
     lista_obj_rec = list(generador_objeto_recurso)
 

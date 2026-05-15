@@ -43,44 +43,42 @@ def ahora_es(generador_periodo_dia: Generator, minutos: int) -> tuple:
 
 def recursos_a_partir_de_recurso(generador_recurso_recurso: Generator,
                                  id_recurso: int) -> Generator:
-    # lista_maestra = []
-    # for recurso_recurso in generador_recurso_recurso:
-    #     for tupla in recurso_recurso.recursos:
-    #         if tupla[0] == id_recurso:
-    #             lista_maestra.append(
-    #                 (recurso_recurso.id_recurso, [recurso_recurso.id_afinidad], tupla[1]))
+    lista_rr = list(generador_recurso_recurso)
 
-    # yield from (((a[0], tuple(a[1]), a[2]) for a in lista_maestra))
-    data = list(generador_recurso_recurso)
-    visitados = set()
+    afinidades = {id_recurso: 0}
+    cantidades = {id_recurso: 1}
+    recursos_disponibles = {id_recurso}
+    cambio = True
+    while cambio:
+        cambio = False
+        for rr in lista_rr:
+            if set(receta[0] for receta in rr.recursos) <= recursos_disponibles:
+                if rr.id_recurso not in recursos_disponibles:
+                    recursos_disponibles.add(rr.id_recurso)
+                    cambio = True
 
-    def recursion(id_actual, afinidades):
-        for recurso_recurso in data:
-            for tupla in recurso_recurso.recursos:
-                if tupla[0] == id_actual:
-                    # Evitar duplicación
-                    nuevo_id = recurso_recurso.id_recurso
-                    if nuevo_id in visitados:
-                        continue
-                    visitados.add(nuevo_id)
+                    # Acumulando afinidades de los recursos necesarios
+                    afinidades_totales = []
+                    for recurso, _ in rr.recursos:
+                        if recurso != id_recurso:
+                            afinidades_totales.extend(afinidades[recurso])
 
-                    # Añadir afinidades
-                    nuevas_afinidades = afinidades + (tupla[1],)
+                    afinidades_totales.append(rr.id_afinidad)
+                    afinidades[rr.id_recurso] = tuple(
+                        sorted(set(afinidades_totales)))
 
-                    resultado = (
-                        recurso_recurso.id_recurso,
-                        (nuevas_afinidades),
-                        tupla[1]
-                    )
+                    # Cantidad necesaria
+                    total = 0
+                    for recurso, cantidad in rr.recursos:
+                        total += (cantidades[recurso] * cantidad)
+                    cantidades[rr.id_recurso] = total
+    resultados = []
+    for recurso in recursos_disponibles:
+        if recurso != id_recurso:
+            resultados.append(
+                (recurso, afinidades[recurso], cantidades[recurso]))
 
-                    yield resultado
-
-                    yield from recursion(
-                        recurso_recurso.id_recurso,
-                        tuple(sorted(nuevas_afinidades))
-                    )
-
-    yield from recursion(id_recurso, ())
+    yield from sorted(resultados, key=lambda x: x[0])
 
 
 def juguetes_producen(generador_juguete_recurso: Generator, id_recurso: int) -> Generator:
@@ -349,6 +347,7 @@ def habitat_eventualmente_creables(generador_juguete: Generator,
         # print("Recurso Habitat", habitat_objeto.objetos)
         # print(n)
         # n += 1
-        if set(receta[0]for receta in habitat_objeto.objetos if receta[1] > 0) <= objetos_disponibles:
+        if set(receta[0] for receta in habitat_objeto.objetos if receta[1] > 0) <= \
+                objetos_disponibles:
             # if receta[1] > 0
             yield habitat_objeto.id_habitat
