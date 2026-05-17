@@ -10,11 +10,12 @@ El código se implementó parcialmente, lográndose la mayoría del backend, y e
 
 ### ✅ Carga de datos
 Todas estas funciones fueron implementadas con éxito. 
+
 Se encuentran en el archivo carga_archivos.py dentro del directorio /backend.
 
-### 🟠 Consultas que usan sólo datos de archivos
-Todas estas funciones fueron implementadas exitosamente, a excepción de la función juguetes_a_aparecer (test 07). 
-Esta función solo pasa algunos de los tests. 
+### ✅ Consultas que usan sólo datos de archivos
+Todas estas funciones fueron implementadas exitosamente.
+
 Todas estas funciones se encuentran en el archivo consultas_archivos.py dentro del directorio /backend.
 
 ### 🟠 Consultas de ejecución y simulación
@@ -32,7 +33,7 @@ Las ventanas de Inicio e Índice están implementadas en su totalidad. Un peque�
 Por otro lado, la ventana de Simulación no se alcanza a completar, mostrándose la mayoría de los elementos mínimos requeridos pero sin la funcionalidad acorde (a excepción del botón Regresar).
 
 ## Uso de IA
-Utilicé IA en varios segmentos de la tarea. Mayoritariamente para revisar, corregir y generar código, comprender el enunciado y errores resultantes de los test cases al igual que para preguntas de contenido. Las principales contribuciones fueron en las funciones cargar_habitat_objeto, recursos_a_partir_de_recurso y habitat_creables.
+Utilicé IA en varios segmentos de la tarea. Mayoritariamente para revisar, corregir y generar código, comprender el enunciado y errores resultantes de los test cases al igual que para preguntas de contenido. Las principales contribuciones fueron en las funciones cargar_habitat_objeto, recursos_a_partir_de_recurso y habitat_creables. También fue un gran aporte en el frontend, por ejemplo, para hacer un grid scrolleable con QScrollArea y widgets encapsulantes.
 
 Aquí dejo las conversaciones:
 
@@ -46,6 +47,8 @@ https://chatgpt.com/share/6a07b1cb-0b2c-83e9-a8cd-1b14ad77dc9a
 
 https://chatgpt.com/share/6a09fea3-263c-83e9-b932-8272bc4549ed
 
+https://chatgpt.com/share/6a0a4410-413c-83e9-9702-4cf0a945e43c
+
 ## Ejecución
 Para ejecutar el código del backend, se deben hacer los tests a consultas.py, que tiene importadas las funciones de los otros archivos de /backend.
 
@@ -54,6 +57,8 @@ Para ejecutar el frontend es necesario ejecutar el archivo main.py desde el dire
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+
+| 17/05 | Tuve que repensar TOOODO en el test para hacer bien el 07, pero se logró. Ahora todas las consultas de consultas_archivos estan funcionales!! |
 
 | 17/05 | Logré avanzar bastante con el frontend! Lo considero más entretenido que el backend... Hice menú inicio e índice y parcialmente simulación. |
 

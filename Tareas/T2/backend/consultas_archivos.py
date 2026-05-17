@@ -182,60 +182,61 @@ def juguetes_a_aparecer(generador_juguete_habitat: Generator, generador_periodo_
         duraciones.append(hora_a_int(periodo_dia.duracion))
     duracion_dia = sum(duraciones)
 
+    def buscar_periodo(instante):
+        acumulado = 0
+        id_periodo_aparicion = "nada"
+        for p, d in zip(lista_periodo_dia, duraciones):
+            if acumulado + d > instante:
+                id_periodo_aparicion = p.id_periodo_dia
+                break
+            acumulado += d
+        return id_periodo_aparicion
+
+    def tiempo_para_el_siguiente_periodo(inicio, periodos_validos):
+        periodo_inicio = buscar_periodo(inicio)
+
+        # Estamos en un periodo valido?
+        if periodo_inicio in periodos_validos:
+            return 0
+
+        # Hoy hay un periodo valido?
+        listo = False
+        for id_periodo in sorted(periodos_validos):
+            if id_periodo > periodo_inicio:
+                # Mismo dia
+                id_periodo_aparicion_hoy = id_periodo
+                listo = True  # Si!
+                break
+
+        if listo:  # Es hoy!
+            n = 0
+            for periodo_dia in lista_periodo_dia:
+                if id_periodo_aparicion_hoy == periodo_dia.id_periodo_dia:
+                    break
+                n += 1
+            return (sum(duraciones[:n]) - inicio)
+
+        else:  # Es mañana!
+            id_periodo_aparicion_mañana = sorted(
+                periodos_validos)[0]
+            n = 0
+            for periodo_dia in lista_periodo_dia:
+                if id_periodo_aparicion_mañana == periodo_dia.id_periodo_dia:
+                    break
+                n += 1
+            return (duracion_dia + sum(duraciones[:n]) - inicio)
+
     for juguete_habitat in lista_juguete_habitat:
         if juguete_habitat.id_habitat == id_habitat:
-            minutos_restantes = (
+            # Encontramos donde en el día aparecería el juguete
+            instante_aparicion = (
                 momento_dia + hora_a_int(juguete_habitat.tiempo_espera)) % duracion_dia
 
-            acumulado = 0
-            id_periodo_aparicion = "nada"
-            for p, d in zip(lista_periodo_dia, duraciones):
-                if acumulado + d > minutos_restantes:
-                    id_periodo_aparicion = p.id_periodo_dia
-                    break
-                acumulado += d
-
-            if id_periodo_aparicion in juguete_habitat.ids_periodo_dia:
-                # Periodo es válido
-                lista_maestra.append(
-                    (juguete_habitat.id_juguete, hora_a_int(juguete_habitat.tiempo_espera)))
-
-            else:
-                # Encontramos el siguiente periodo válido
-                listo = False
-                for id_periodo in sorted(juguete_habitat.ids_periodo_dia):
-                    if id_periodo > id_periodo_aparicion:
-                        # Mismo dia
-                        id_periodo_aparicion = id_periodo
-                        listo = True
-                        break
-
-                if listo:  # Mismo dia
-                    n = 0
-                    for periodo_dia in lista_periodo_dia:
-                        if id_periodo_aparicion == periodo_dia.id_periodo_dia:
-                            break
-                        n += 1
-
-                    nuevo_tiempo = sum(
-                        duraciones[:n+1]) - (momento_dia % duracion_dia)
-                    lista_maestra.append(
-                        (juguete_habitat.id_juguete, nuevo_tiempo))
-
-                else:
-                    # Dia siguiente
-                    id_periodo_aparicion = sorted(
-                        juguete_habitat.ids_periodo_dia)[0]
-
-                    n = 0
-                    for periodo_dia in lista_periodo_dia:
-                        if id_periodo_aparicion == periodo_dia.id_periodo:
-                            break
-                        n += 1
-                    nuevo_tiempo = duracion_dia + \
-                        sum(duraciones[:n+1]) - (momento_dia % duracion_dia)
-                    lista_maestra.append(
-                        (juguete_habitat.id_juguete, nuevo_tiempo))
+            # Sumamos el tiempo de espera al tiempo del siguiente periodo valido
+            tiempo = hora_a_int(juguete_habitat.tiempo_espera) + \
+                tiempo_para_el_siguiente_periodo(
+                    instante_aparicion, juguete_habitat.ids_periodo_dia)
+            lista_maestra.append((juguete_habitat.id_juguete, tiempo))
 
     yield from sorted(lista_maestra, key=lambda x: (x[1], x[0]))
 
