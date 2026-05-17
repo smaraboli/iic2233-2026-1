@@ -16,28 +16,28 @@ def avanzar_produccion(generador_juguete_recurso: Generator,
     lista_recursos = []
     juguete_actual = JugueteProductor
     while juguete_actual is not None:
-        # print(juguete_actual.id)
+
         # Obteniendo datos recurso a generar
         cantidad = 0
         for jr in lista_jr:
             if jr.id_juguete == juguete_actual.id:
+                print(jr.id_juguete)
                 id_recurso = jr.id_recurso
                 minutos_espera = hora_a_int(jr.tiempo_espera)
                 cantidad = jr.cantidad
                 break
-        # print(id_recurso)
-        # Obteniendo favoritos y aplicando bonificación
+
         favoritos = set()
         for jo in lista_jo:
             if jo.id_juguete == juguete_actual.id:
                 favoritos.add(jo.id_objeto)
         n_favoritos = len(favoritos & objetos)
         cantidad = int(cantidad * (1.1 ** n_favoritos))
-        # print(cantidad)
+
         ciclos = (minutos + juguete_actual.tiempo_actual) // minutos_espera
         juguete_actual.tiempo_actual += minutos
         juguete_actual.tiempo_actual %= minutos_espera
-        # print("Ciclos:", ciclos)
+
         if ciclos == 0:
             juguete_actual = juguete_actual.siguiente
             continue
@@ -56,8 +56,6 @@ def avanzar_produccion(generador_juguete_recurso: Generator,
 
         juguete_actual = juguete_actual.siguiente
 
-    print("Lista Recursos:", lista_recursos)
-
     yield from ((a, b) for a, b in sorted(lista_recursos, key=lambda x: x[0]))
 
 
@@ -65,23 +63,21 @@ def crear_recursos(generador_juguete_recurso: Generator,
                    generador_juguete_objeto: Generator) -> Generator:
     lista_jr = list(generador_juguete_recurso)
     lista_jo = list(generador_juguete_objeto)
-    tiempo = 0
     cabeza = None
+    resultado = None
     set_objetos = set()
     while True:
-        valor = yield  # Valor recibido por send
+        valor = yield resultado  # Valor recibido por send
         print("Valor", valor)
+        print("Cabeza", cabeza)
         if valor is None:
             valor = 1
 
-        elif isinstance(valor, int):
-            tiempo += valor
+        if isinstance(valor, int):
             resultado = tuple(avanzar_produccion((jr for jr in lista_jr),
                                                  (jo for jo in lista_jo),
-                                                 cabeza, set_objetos, tiempo)
+                                                 cabeza, set_objetos, valor)
                               )
-            print("Resultado:", resultado)
-            yield resultado
             continue
 
         elif isinstance(valor, Juguete):
@@ -91,7 +87,7 @@ def crear_recursos(generador_juguete_recurso: Generator,
             else:
                 nuevo = NodoLigado(valor.id_juguete, None)
                 nuevo.tiempo_actual = 0
-                cabeza.insertar(nuevo)
+                cabeza = cabeza.insertar(nuevo)
 
         elif isinstance(valor, set):
             set_objetos.update(valor)

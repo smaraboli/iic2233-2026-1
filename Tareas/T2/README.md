@@ -14,14 +14,14 @@ Todas estas funciones fueron implementadas con éxito.
 Se encuentran en el archivo carga_archivos.py dentro del directorio /backend.
 
 ### ✅ Consultas que usan sólo datos de archivos
-Todas estas funciones fueron implementadas exitosamente.
+Todas estas funciones fueron implementadas exitosamente. Igualmente, todos los métodos de NodoLigado pudieron desarrollarse sin mayores problemas.
 
 Todas estas funciones se encuentran en el archivo consultas_archivos.py dentro del directorio /backend.
 
 ### 🟠 Consultas de ejecución y simulación
 Solo algunas de estas funciones fueron implementadas con éxito. 
-Estas son las funciones avanzar_produccion (test 10), agregar_recursos (test 12) y habitat_creables (test 14).
-Solo crear_recursos (test 11) tiene algo de código escrito, mientras que el resto están vacías.
+Estas son las funciones avanzar_produccion (test 10), crear_recursos (test 11) agregar_recursos (test 12) y habitat_creables (test 14).
+El resto están vacías.
 Las funciones se encuentran en el archivo consultas_ejecución.py dentro del directorio /backend a excepción de simular, que está en consultas.py en el mismo directorio.
 
 ### 🟠 Interfaz Gráfica e Interacción
@@ -57,6 +57,8 @@ Para ejecutar el frontend es necesario ejecutar el archivo main.py desde el dire
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+
+| 17/05 | Commit final: Me enoja cuando lo que no puedes descifrar es algo como cabeza.insertar en vez de cabeza = cabeza.insertar... Se hizo lo que se pudo y logré bastante dentro de todo... |
 
 | 17/05 | Tuve que repensar TOOODO en el test para hacer bien el 07, pero se logró. Ahora todas las consultas de consultas_archivos estan funcionales!! |
 
