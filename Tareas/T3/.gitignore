@@ -1,0 +1,16 @@
+# Python, extraído del .gitignore del repositorio de contenidos:
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+*.idea
+*.DS_STORE
+*SOLUCION*
+.python-version
+
+# Enunciado
+Enunciado.pdf
+
+# README_inicial
+README_inicial.md
