@@ -39,15 +39,32 @@ def consulta3(texto_wiki: str) -> list[str]:
 
 
 def consulta4(texto_wiki: str) -> list[str]:
-    return []
+    lista = []
+    query = REmatch.reql(r"[^=]== !text{[^=]+} ==\n!content{[^=]+}((\n== )|$)")
+    for match in query.finditer(texto_wiki):
+        lista.append(
+            f"- Titulo: '{match.group("text")}' - Posición: {match.span("content")}")
+    return lista
 
 
 def consulta5(texto_wiki: str) -> list[str]:
-    return []
+    lista = []
+    query = REmatch.reql(
+        r"[^=]=== !text{[^=]+} ===[^=]!content{([^=]|(====))+}\n((== )|(=== ))")
+    for match in query.finditer(texto_wiki):
+        lista.append(
+            f"- Subtítulo: '{match.group("text")}' - Posición: {match.span("content")}")
+    return lista
 
 
 def consulta6(texto_wiki: str) -> list[str]:
-    return []
+    lista = []
+    query = REmatch.reql(
+        r"[^=]=== !text{[^=]+} ===[^=]!content{[^=]+\n====([^=]|(====))+}\n((== )|(=== ))")
+    for match in query.finditer(texto_wiki):
+        lista.append(
+            f"- Subsubtítulo: '{match.group("text")}' - Posición: {match.span("content")}")
+    return lista
 
 
 if __name__ == "__main__":
