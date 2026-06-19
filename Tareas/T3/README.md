@@ -23,6 +23,13 @@ Ventana de inicio de sesión implementada.
 
 
 ## Librerías externas utilizadas
+PyQt6 para interfaces gráficas
+Flask para...
+
+
+## API externa utilizada
+Nombre y ejemplo
+endpoints, query params, estructura json recibida ejemplo
 
 
 ## Ejecución
@@ -32,6 +39,12 @@ Ventana de inicio de sesión implementada.
 ## Actualizaciones Tarea
 
 | Fecha | Actualización |
+
+| 19/06 | Avance con el sistema de login |
+
+**| 09/06 | Enunciado actualizado |**
+
 | 07/06 | Ventana de Inicio realizada. |
+
 **| 04/06 | Se sube la tarea al Syllabus. |**
 
