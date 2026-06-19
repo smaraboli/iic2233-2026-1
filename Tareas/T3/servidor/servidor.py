@@ -1,7 +1,7 @@
 import socket
 import sys
 from threading import Thread, Lock
-from parametros import HOST, PUERTO_SOCKET, PUERTO_API
+from parametros import HOST, PUERTO_SOCKET, PUERTO_API, TOKEN_AUTENTICACION
 from flask import Flask, Response, request, abort, jsonify
 from base_de_datos import hashear_password, cargar_usuarios, guardar_usuarios, crear_usuario_nuevo, es_alfanumerico
 
@@ -49,7 +49,7 @@ class Servidor:
 
                     with self.lock_usuarios_conectados:  # agregar a usuarios conectados
                         self.usuarios_conectados.add(username)
-                    return jsonify({"mensaje": "Usuario registrado e ingresado"}), 200
+                    return jsonify({"mensaje": "Ingreso exitoso", "token": TOKEN_AUTENTICACION}), 200
 
                 # El usuario ya existe
                 # Es la clave correcta?
@@ -64,7 +64,7 @@ class Servidor:
             with self.lock_usuarios_conectados:  # agregar a usuarios conectados
                 self.usuarios_conectados.add(username)
 
-            return jsonify({"mensaje": "ok"}), 200
+            return jsonify({"mensaje": "Ingreso exitoso", "token": TOKEN_AUTENTICACION}), 200
 
     def iniciar_api(self):
         self.app.run(host=self.host, port=self.port_api,
@@ -76,7 +76,7 @@ class Servidor:
         """
         self.socket_server.bind((self.host, self.port_socket))
         self.socket_server.listen()
-        print(f"Servidor escuchando en {self.host} : {self.port}")
+        print(f"Servidor escuchando en {self.host} : {self.port_socket}")
 
     def accept_connections_thread(self) -> None:
         """
